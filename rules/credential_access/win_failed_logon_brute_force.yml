@@ -1,0 +1,35 @@
+title: Windows Failed Logon Attempt
+id: 9b3e7c1a-5d2f-4a8e-9c1b-7f4d2e6a8c0b
+status: experimental
+description: Detects individual failed Windows logon events (Event ID 4625) as a base detection for brute-force correlation.
+author: Shalon
+date: 2026-11-30
+tags:
+    - attack.credential-access
+    - attack.t1110
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+    condition: selection
+falsepositives:
+    - Mistyped passwords or expired cached credentials
+level: low
+---
+title: Brute-Force Failed Logons Against Windows Host
+id: 3d8a1f6c-7b4e-4c2a-8e9d-1f5a3b7c9d2e
+correlation:
+    type: event_count
+    rules:
+        - 9b3e7c1a-5d2f-4a8e-9c1b-7f4d2e6a8c0b
+    group-by:
+        - TargetUserName
+        - IpAddress
+    timespan: 5m
+    condition:
+        gte: 10
+falsepositives:
+    - Service account misconfigurations or automated scripts with stale credentials
+level: high

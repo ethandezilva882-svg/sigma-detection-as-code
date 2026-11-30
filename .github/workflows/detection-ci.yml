@@ -1,0 +1,39 @@
+name: Detection CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install Sigma CLI, pipelines, and pytest
+        run: |
+          pip install --upgrade pip
+          pip install sigma-cli pysigma pysigma-backend-splunk pysigma-pipeline-windows pysigma-pipeline-ecs pytest
+
+      - name: Validate Sigma rules
+        run: sigma check rules/
+
+      - name: Compile detection queries into build/
+        run: |
+          mkdir -p build/splunk build/lucene
+          for rule in rules/*/*.yml; do
+            base=$(basename "$rule" .yml)
+            sigma convert -t splunk -p splunk_windows "$rule" > "build/splunk/${base}.txt" || true
+            sigma convert -t lucene -p ecs_windows "$rule" > "build/lucene/${base}.txt" || true
+          done
+
+      - name: Run unit tests
+        run: pytest
