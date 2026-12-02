@@ -1,0 +1,26 @@
+title: Windows Failed Logon Attempts
+id: 7b9e3d1a-4f2c-4a8b-9e6d-2c4a8b9e6d2c
+status: test
+description: Detects failed Windows logon attempts (Event ID 4625) across interactive, network, and RDP logon types to support brute-force correlation.
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+author: Detection Engineering Team
+date: 2026/12/02
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+    LogonType:
+      - 2
+      - 3
+      - 10
+  condition: selection
+falsepositives:
+  - Expired credentials or mistyped passwords during normal user activity
+  - Service accounts configured with stale passwords
+level: low
