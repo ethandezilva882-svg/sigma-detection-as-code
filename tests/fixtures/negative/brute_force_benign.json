@@ -1,0 +1,6 @@
+[
+  {"EventID": 4625, "LogonType": 3, "IpAddress": "192.168.10.60", "TargetUserName": "jdoe", "Timestamp": "2026-12-07T10:00:00Z"},
+  {"EventID": 4625, "LogonType": 3, "IpAddress": "192.168.10.60", "TargetUserName": "jdoe", "Timestamp": "2026-12-07T10:01:00Z"},
+  {"EventID": 4625, "LogonType": 3, "IpAddress": "192.168.10.60", "TargetUserName": "jdoe", "Timestamp": "2026-12-07T10:02:00Z"},
+  {"EventID": 4624, "LogonType": 3, "IpAddress": "192.168.10.60", "TargetUserName": "jdoe", "Timestamp": "2026-12-07T10:02:10Z"}
+]
