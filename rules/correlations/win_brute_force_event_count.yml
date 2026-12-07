@@ -1,25 +1,23 @@
-title: Windows Failed Logon Brute Force Burst
-id: 9d1f4a2b-6c8e-4f1a-b3d5-7e9a1c3f5b7d
-status: test
-correlation:
-  type: event_count
-  rules:
-    - 7b9e3d1a-4f2c-4a8b-9e6d-2c4a8b9e6d2c
-  group-by:
-    - IpAddress
-    - TargetUserName
-  timespan: 5m
-  condition:
-    gte: 10
-description: Detects ten or more failed Windows logon attempts for the same target account and source IP within five minutes.
-author: Detection Engineering Team
-date: 2026/12/02
+title: Windows Brute Force Failed Logon Event Count
+id: 8c6e4d2a-7b9f-4e1a-9d3c-5f2a8b1e6c40
+status: experimental
+description: Detects multiple failed Windows logon attempts from a single source IP and target account within 5 minutes.
+author: Detection Engineering
+date: 2026/12/07
 tags:
-  - attack.credential-access
-  - attack.t1110.001
-logsource:
-  product: windows
-  service: security
+    - attack.credential-access
+    - attack.t1110.001
+correlation:
+    type: event_count
+    rules:
+        - 7b9e3d1a-4f2c-4a8b-9e6d-2c4a8b9e6d2c
+    group-by:
+        - IpAddress
+        - TargetUserName
+    timespan: 5m
+    condition:
+        gte: 10
 falsepositives:
-  - Misconfigured service account or automated job retrying stale credentials
-level: high
+    - Misconfigured service accounts or automated tasks using stale credentials
+    - Shared NAT gateways or jump hosts during normal administrative activity
+level: medium
