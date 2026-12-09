@@ -27,14 +27,7 @@ jobs:
         run: sigma check rules/
 
       - name: Compile detection queries into build/
-        run: |
-          mkdir -p build/splunk build/lucene
-          for rule in rules/*/*.yml; do
-            [ -e "$rule" ] || continue
-            base=$(basename "$rule" .yml)
-            sigma convert -t splunk -p splunk_windows rules/ "$rule" > "build/splunk/${base}.txt"
-            sigma convert -t lucene -p ecs_windows rules/ "$rule" > "build/lucene/${base}.txt"
-          done
+        run: python scripts/compile_rules.py
 
       - name: Run unit tests
         run: pytest -v
