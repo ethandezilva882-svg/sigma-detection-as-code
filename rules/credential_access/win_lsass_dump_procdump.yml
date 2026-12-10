@@ -1,7 +1,9 @@
-title: LSASS Memory Dumping via Procdump or Comsvcs
+title: Memory Dump via Comsvcs or Procdump Against LSASS
 id: 5f3e9b1d-2a8c-4e6f-9b1a-8c7d6e5f4a3b
 status: test
-description: Detects process creation targeting LSASS via procdump or rundll32 with comsvcs.dll MiniDump.
+description: Detects a memory dump of any process using rundll32 with comsvcs.dll MiniDump, or procdump with LSASS named in the command line.
+author: Ethan De Zilva, Claude
+modified: 2026/12/10
 tags:
     - attack.credential-access
     - attack.t1003.001
