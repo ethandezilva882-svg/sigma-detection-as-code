@@ -1,0 +1,6 @@
+[
+  {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -enc SQBFAFgA"},
+  {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -w hidden -File C:\\Scripts\\backup.ps1"},
+  {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -w hidden -Command Get-Content a.txt -Encoding utf8"},
+  {"Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd.exe /c echo -w hidden -enc test"}
+]
