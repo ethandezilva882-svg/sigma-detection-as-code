@@ -1,11 +1,12 @@
 title: Suspicious Encoded PowerShell Command Execution
 id: c2a4b6e8-1d3f-5a7b-9c1e-3f5a7b9c1e3f
 status: test
-description: Detects execution of PowerShell processes leveraging encoded commands combined with hidden window styles and non-standard network subnets.
+description: Detects PowerShell started with an encoded command and a hidden window.
 references:
     - https://attack.mitre.org/techniques/T1059/001/
-author: Detection Engineering Team
+author: Ethan De Zilva, Claude
 date: 2024/01/15
+modified: 2026/12/10
 tags:
     - attack.execution
     - attack.t1059.001
@@ -17,19 +18,33 @@ detection:
         Image|endswith:
             - '\powershell.exe'
             - '\pwsh.exe'
-    selection_flags:
-        CommandLine|contains:
+    selection_encoded:
+        CommandLine|contains|windash:
             - ' -e '
-            - ' -encodedcommand '
+            - ' -ec '
+            - ' -en '
             - ' -enc '
-    selection_window:
-        CommandLine|contains:
-            - ' -w hidden '
-            - ' -windowstyle hidden '
-    filter_management_subnets:
-        SourceIp|cidr:
-            - '10.0.50.0/24'
-    condition: selection_img and selection_flags and selection_window and not filter_management_subnets
+            - ' -enco '
+            - ' -encod '
+            - ' -encode '
+            - ' -encoded '
+            - ' -encodedc '
+            - ' -encodedco '
+            - ' -encodedcom '
+            - ' -encodedcomm '
+            - ' -encodedcomma '
+            - ' -encodedcomman '
+            - ' -encodedcommand '
+    selection_hidden:
+        CommandLine|contains|windash:
+            - ' -w hidden'
+            - ' -w h '
+            - ' -w 1 '
+            - ' -wi hidden'
+            - ' -win hidden'
+            - ' -window hidden'
+            - ' -windowstyle hidden'
+    condition: selection_img and selection_encoded and selection_hidden
 falsepositives:
-    - Automated administrative deployment scripts executed via centralized management servers.
+    - Administrative deployment or management tools that run hidden encoded scripts
 level: medium
