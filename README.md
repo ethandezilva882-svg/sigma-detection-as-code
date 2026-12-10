@@ -6,7 +6,7 @@ Windows detection rules written in Sigma, version controlled and checked by GitH
 
 | Rule | MITRE ATT&CK | What it catches |
 |---|---|---|
-| [LSASS dumping](rules/credential_access/win_lsass_dump_procdump.yml) | T1003.001 | Procdump or comsvcs MiniDump used against LSASS |
+| [Process memory dumping](rules/credential_access/win_lsass_dump_procdump.yml) | T1003.001 | Any comsvcs MiniDump, or procdump used against LSASS |
 | [Failed logons](rules/credential_access/win_failed_logon_brute_force.yml) | T1110.001 | Single failed logon (base rule) |
 | [Brute force](rules/correlations/win_brute_force_event_count.yml) | T1110.001 | 10 or more failures in 5 minutes for one source IP and account |
 | [Encoded PowerShell](rules/execution/win_suspicious_encoded_powershell.yml) | T1059.001 | Encoded command run in a hidden window |
