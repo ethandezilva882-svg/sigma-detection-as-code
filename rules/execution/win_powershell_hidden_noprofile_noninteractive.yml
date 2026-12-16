@@ -1,0 +1,36 @@
+title: PowerShell Hidden Window With NoProfile and NonInteractive
+id: 4d7b2e9a-6c1f-4b8d-a3e5-9f2c1d8b7a60
+status: experimental
+description: Detects PowerShell started with a hidden window, no profile and non-interactive mode together, a launch pattern used by Meterpreter and similar tools.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: Ethan De Zilva, Claude
+date: 2026/12/16
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_hidden:
+        CommandLine|contains|windash:
+            - ' -w hidden'
+            - ' -w h '
+            - ' -w 1 '
+            - ' -wi hidden'
+            - ' -win hidden'
+            - ' -window hidden'
+            - ' -windowstyle hidden'
+    selection_noprofile:
+        CommandLine|contains|windash: ' -nop'
+    selection_noninteractive:
+        CommandLine|contains|windash: ' -noni'
+    condition: selection_img and selection_hidden and selection_noprofile and selection_noninteractive
+falsepositives:
+    - Administrative or deployment scripts that start hidden, non-interactive PowerShell
+level: medium
