@@ -29,5 +29,14 @@ jobs:
       - name: Compile detection queries into build/
         run: python scripts/compile_rules.py
 
+      - name: Fetch EVTX attack samples (pinned commit)
+        run: |
+          git init "$HOME/evtx-samples"
+          git -C "$HOME/evtx-samples" remote add origin https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+          git -C "$HOME/evtx-samples" fetch --depth 1 origin 4ceed2f4706daf601c212a8f91c113dd85349a2c
+          git -C "$HOME/evtx-samples" checkout FETCH_HEAD
+
       - name: Run unit tests
+        env:
+          EVTX_REQUIRED: "1"
         run: pytest -v
