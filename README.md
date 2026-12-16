@@ -10,6 +10,7 @@ Windows detection rules written in Sigma, version controlled and checked by GitH
 | [Failed logons](rules/credential_access/win_failed_logon_brute_force.yml) | T1110.001 | Single failed logon (base rule) |
 | [Brute force](rules/correlations/win_brute_force_event_count.yml) | T1110.001 | 10 or more failures in 5 minutes for one source IP and account |
 | [Encoded PowerShell](rules/execution/win_suspicious_encoded_powershell.yml) | T1059.001 | Encoded command run in a hidden window |
+| [Hidden PowerShell](rules/execution/win_powershell_hidden_noprofile_noninteractive.yml) | T1059.001 | Hidden window with -nop and -noni together, a Meterpreter launch pattern |
 
 ## Pipeline
 
@@ -34,6 +35,7 @@ pytest -v
 
 - Sample events are hand written JSON, not captured telemetry
 - The matcher supports only the Sigma features these rules use
+- The hidden PowerShell rule was checked only against attack samples, so its false positive rate on normal admin activity is unknown
 - Compiled queries have not been run against a live Splunk or Elasticsearch
 - The Splunk correlation query uses fixed 5 minute blocks, so a burst that crosses a block boundary can be missed
 
