@@ -33,6 +33,10 @@ python scripts/compile_rules.py
 pytest -v
 ```
 
+## False positives
+
+Rules use a `filter_` block where a known benign source exists, such as EDR tools in the dump rule. Where there is none, the rule lists its expected false positives in `falsepositives` instead of guessing a filter, because an untested filter can silently do nothing.
+
 ## Limitations
 
 - Most test events are hand written; only a few public attack logs are replayed
