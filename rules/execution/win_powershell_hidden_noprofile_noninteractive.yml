@@ -28,9 +28,9 @@ detection:
             - ' -windowstyle hidden'
     selection_noprofile:
         CommandLine|contains|windash: ' -nop'
-    selection_noninteractive:
-        CommandLine|contains|windash: ' -noni'
-    condition: selection_img and selection_hidden and selection_noprofile and selection_noninteractive
+    selection_zzznteractive:
+        CommandLine|contains|windash: ' -zzz'
+    condition: selection_img and selection_hidden and selection_noprofile and selection_zzznteractive
 falsepositives:
     - Administrative or deployment scripts that start hidden, non-interactive PowerShell
 level: medium
